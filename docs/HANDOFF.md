@@ -4,15 +4,17 @@ Open this repository as its own project in T3 Code. Select Astra 6.3 in a fresh 
 
 ```text
 Orchestrate Eight Second Echo in Kodade/eight-second-echo. Work only in this checkout.
-Read AGENTS.md, README.md, docs/PLAN.md and the current GitHub issues.
+Read AGENTS.md, README.md, DESIGN.md, docs/PLAN.md and the current GitHub issues.
 Verify the branch and run scripts/accept.sh before editing. Install dependencies with npm ci first.
 Start with the first unfinished milestone. At handoff it is M1, One echo.
 
 Cross a gate held by a replay of your previous eight-second take. Show the live player, echo and time remaining. Reset cleanly.
+
+Open assets/brand/timing.html locally for a visual reference. At tick 210 the recorded actor holds the plate, the live actor is on the ledge and 4.50 seconds remain. Keep the illustrative paths out of gameplay. Derive gate state from recorded contact and time from the fixed simulation tick.
 
 Check exact tick 479 to 0 rollover, held inputs across reset, replay after a tab change and an echo staying on a pressure plate.
 
 Own integration and final verification. Keep independent worker changes in separate worktrees if delegating. Extend automated checks and play the result. Document controls, repeatable test steps, evidence and any unverified behavior. Review the full diff and include the test plan in the milestone PR. Follow the owner's merge workflow. Leave releases and deployments for explicit approval.
 ```
 
-[Open issues](https://github.com/Kodade/eight-second-echo/issues) · [Build plan](PLAN.md) · [Acceptance script](../scripts/accept.sh)
+[Open issues](https://github.com/Kodade/eight-second-echo/issues) · [Build plan](PLAN.md) · [Design guide](../DESIGN.md) · [Acceptance script](../scripts/accept.sh)
