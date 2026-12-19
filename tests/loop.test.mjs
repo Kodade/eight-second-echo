@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { RoomState } from '../src/game/room.ts'
 import { loopTick, onPlate } from '../src/game/loop.ts'
 
 test('an echo repeats on the eight second boundary', () => {
@@ -7,5 +8,11 @@ test('an echo repeats on the eight second boundary', () => {
 })
 
 test('the plate uses a half-open footprint', () => {
-  assert.deepEqual([179, 180, 251, 252].map(onPlate), [false, true, true, false])
+  const room = new RoomState()
+  room.reset(true)
+  for (const target of room.plates) {
+    const { x, width } = target
+    const edges = [x - 1, x, x + width - 1, x + width]
+    assert.deepEqual(edges.map(feet => onPlate(feet, target)), [false, true, true, false])
+  }
 })

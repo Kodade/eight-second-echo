@@ -22,9 +22,9 @@ This is a target illustration for [M1](docs/PLAN.md). The playable room uses sim
 | --- | --- | --- |
 | [You](assets/brand/performer.svg) | Solid enamel face, dark outline and two vertical eyes | Orange scarf and **You** above the head |
 | [Echo 1](assets/brand/echo-1.svg) | Mint face, diagonal bands across the scarf and coat | **Echo 1** and the same stripe on its replay indicator |
-| Echo 2 and Echo 3, M2 | Lilac dots and gold crosshatch respectively | Keep the numbers and patterns stable for the life of each recording |
+| [Echo 2](assets/brand/echo-2.svg) and [Echo 3](assets/brand/echo-3.svg) | Lilac dots and gold crosshatch respectively | Keep the numbers and patterns stable for the life of each recording |
 
-The two standing references are 56 × 50 SVGs. Align the feet at (39, 48) before scaling. Leave space behind the head for the scarf. Draw old takes first and the live actor last. When poses coincide, keep one live outline and move the echo tag aside or collapse it into its numbered indicator. Keep the live tag readable.
+The standing references are 56 × 50 SVGs. Align the feet at (39, 48) before scaling. Leave space behind the head for the scarf. Draw old takes first and the live actor last. When poses coincide, keep one live outline and move the echo tag aside or collapse it into its numbered indicator. Keep the live tag readable.
 
 Replay immutable poses and interactions. A recorded actor can hold a plate. It cannot shove the current performer. Test collisions at both plate edges with the scarf facing each way.
 
@@ -56,7 +56,7 @@ Use **Outfit** 600 for headings, buttons and short tags, 400 for body copy. Use 
 
 1. Lead with the picture and a single **Play** action. Place the vector title against the left shadow of the painting. Under it use “Record eight seconds. Let your echo hold the plate.” Keep **How to play** beside Play and the arcade return link in the upper left. Keep the painting separate from the live text and controls.
 2. On wide screens, center a stage up to 1200 CSS pixels wide with a 2:1 viewport. On narrow screens, show the performers above the title and controls. Reframe the painting around 68% horizontally. Never crop the playable stage. Below 640 px move the timer and status into readable HTML rails outside the scaled world and suppress duplicate canvas labels. Keep page margins at least 16 px.
-3. On start, give the stage keyboard focus. Show **← → / A D** to move, **Space** to jump, **R** to restart and **Esc** to pause. Add **Z** for undo with M2. Include a visible pause control. Return focus after closing instructions or pause. Use 44 × 44 CSS pixel targets and a 3 px mint focus ring with a dark gap.
+3. On start, give the stage keyboard focus. Show **← → / A D** to move, **Space** to jump, **R** to restart and **Esc** to pause. Use **Z** to undo the newest recording in Ensemble. Include a visible pause control. Return focus after closing instructions or pause. Use 44 × 44 CSS pixel targets and a 3 px mint focus ring with a dark gap.
 4. Use a quiet dark panel for pause and completion. Lead with **Resume** or the next available action. Show best takes only when local records exist. Announce discrete plate, gate and take changes in text. Keep the per-tick timer out of live regions.
 
 ## Asset handoff

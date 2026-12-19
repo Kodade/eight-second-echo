@@ -16,10 +16,17 @@ export class Session {
     this.running = true
   }
 
-  restart(now: number) {
-    this.room.reset()
+  restart(now: number, ensemble = this.room.ensemble) {
+    this.room.reset(ensemble)
     this.elapsed = 0
     this.resume(now)
+  }
+
+  undo(now: number): boolean {
+    if (!this.room.undo()) return false
+    this.elapsed = 0
+    this.resume(now)
+    return true
   }
 
   press(code: string) {

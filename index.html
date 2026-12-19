@@ -24,6 +24,11 @@
       <section id="intro">
         <h1><img src="/assets/brand/wordmark.svg" alt="Eight Second Echo"></h1>
         <p>Record eight seconds. Let your echo hold the plate.</p>
+        <fieldset>
+          <legend>Choose a room</legend>
+          <label><input type="radio" name="room" checked> One echo</label>
+          <label><input type="radio" name="room" id="ensemble"> Ensemble</label>
+        </fieldset>
         <button id="play" disabled>Play</button>
         <button id="help">How to play</button>
       </section>
@@ -31,11 +36,19 @@
         <h2>One echo</h2>
         <p>Walk right onto the brass plate. Stop there until the clock resets.</p>
         <p>On your next take, run right. Jump at the step and cross the gate while your striped echo holds it open.</p>
-        <p>Each take replaces the last recording. Press R to start over.</p>
+        <p>Each take replaces the last recording.</p>
+        <h2>Ensemble</h2>
+        <p>Record a different plate on each of three takes. Jump onto the ledge for the third. On take four, run through while all three plates glow.</p>
+        <p>Your three echoes stay for retries. Z removes the newest echo and restarts the take. R clears every recording.</p>
         <form method="dialog"><button>Got it</button></form>
       </dialog>
       <section id="game" hidden>
-        <header>Room 01 · One echo <button id="pause">Pause</button></header>
+        <header>
+          <span id="title"></span>
+          <div id="cast" aria-label="Recorded echoes">
+            <span>1</span><span>2</span><span>3</span>
+          </div>
+          <button id="pause">Pause</button></header>
         <div id="stage" tabindex="-1" aria-label="One echo" aria-describedby="keys">
           <div id="hud">
             <b id="take"></b>
@@ -44,9 +57,9 @@
           </div>
           <div id="scene"></div>
           <div id="status" role="status"></div>
-          <div id="panel" hidden><h2></h2><button id="resume"></button></div>
+          <div id="panel" hidden><h2></h2><button id="resume"></button><button id="menu">Room select</button></div>
         </div>
-        <footer id="keys"><span>← → / A D &nbsp; Move</span><span>Space &nbsp; Jump</span><span>R &nbsp; Restart</span><span>Esc &nbsp; Pause</span></footer>
+        <footer id="keys"><span>← → / A D &nbsp; Move</span><span>Space &nbsp; Jump</span><span id="undo">Z &nbsp; Undo echo</span><span>R &nbsp; Rewind</span><span>Esc &nbsp; Pause</span></footer>
       </section>
     </main>
     <script type="module" src="/src/main.ts"></script>
