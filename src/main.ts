@@ -1,7 +1,8 @@
 import Phaser from 'phaser'
-import { duration, ticksPerSecond } from './game/loop.ts'
+import { clockAt, duration, ticksPerSecond } from './game/loop.ts'
 import { nextRoom, rooms, sequence } from './game/sequence.ts'
 import { layout, type RoomId } from './game/room.ts'
+import { readBest, saveBest } from './game/records.ts'
 import { Session } from './game/session.ts'
 import { backdrop, drawRoom } from './stage.ts'
 import performer from '../assets/brand/performer.svg?no-inline'
@@ -23,6 +24,21 @@ const { room } = session
 const beats = Array.from({ length: duration / ticksPerSecond }, () =>
   el('#beats').appendChild(document.createElement('i')))
 
+function localRecords() {
+  try {
+    return window.localStorage
+  } catch {
+    return null
+  }
+}
+
+function refreshRecords() {
+  for (const id of sequence) {
+    const count = readBest(localRecords(), id)
+    el('#' + id + ' + span small').textContent = count === null ? '' : 'Best · ' + count + ' takes'
+  }
+}
+
 let selected: RoomId = 'solo'
 const choices = sequence.map(id => {
   const label = document.createElement('label')
@@ -32,10 +48,15 @@ const choices = sequence.map(id => {
   input.name = 'room'
   input.checked = id === selected
   input.onchange = () => selectRoom(id)
-  label.append(input, rooms[id].name)
+  const caption = document.createElement('span')
+  caption.append(rooms[id].name, document.createElement('small'))
+  label.append(input, caption)
   el('fieldset').append(label)
   return input
 })
+
+refreshRecords()
+window.addEventListener('storage', refreshRecords)
 
 function selectRoom(id: RoomId) {
   selected = id
@@ -75,13 +96,13 @@ function ensembleHint() {
 
 function hud() {
   const { tick, take, echo, player } = room
-  const beat = Math.floor(tick / ticksPerSecond)
+  const clock = clockAt(tick)
   beats.forEach((bar, i) => {
-    bar.className = i === beat ? 'active' : i < beat ? 'done' : ''
+    bar.className = i === clock.beat ? 'active' : i < clock.beat ? 'done' : ''
   })
-  el('#beats').style.setProperty('--progress', (tick % ticksPerSecond) / ticksPerSecond * 100 + '%')
-  el('#hud').classList.toggle('final', beat === beats.length - 1)
-  el('#time b').textContent = ((duration - tick) / ticksPerSecond).toFixed(2) + 's'
+  el('#beats').style.setProperty('--progress', clock.progress * 100 + '%')
+  el('#hud').classList.toggle('final', clock.final)
+  el('#time b').textContent = clock.time
   const label = 'Take ' + take
   if (el('#take').textContent !== label) el('#take').textContent = label
   const recorded = room.echoes.length
@@ -141,7 +162,9 @@ class Room extends Phaser.Scene {
       play.focus()
     }
     this.events.on('update', () => {
-      if (!session.advance(performance.now())) return
+      const now = performance.now()
+      if (session.frameInterrupted(now)) return stop()
+      if (!session.advance(now)) return
       render()
       if (room.won || room.failed) stop()
     })
@@ -188,6 +211,15 @@ function stop() {
   const next = nextRoom(room.id)
   el('#panel h2').textContent = room.won ? rooms[room.id].name + ' · Cleared in ' + room.take + ' takes' :
     room.failed ? 'Caught by the press' : 'Paused'
+  const best = el('#best')
+  best.hidden = !room.won
+  if (room.won) {
+    const count = saveBest(localRecords(), room.id, room.take)
+    best.textContent = count === null || count > room.take
+      ? 'Record could not be saved on this device'
+      : 'Personal best · ' + count + ' takes'
+    refreshRecords()
+  }
   el('#replay').hidden = !room.won || !next
   el('#resume').textContent = room.won ? (next ? 'Next · ' + rooms[next].name : 'Play again') :
     room.failed ? 'Retry take' : 'Resume'
@@ -198,7 +230,16 @@ el('#help').onclick = () => document.querySelector('dialog')!.showModal()
 pause.onclick = stop
 window.addEventListener('keyup', event => session.release(event.code))
 window.addEventListener('blur', stop)
+window.addEventListener('pagehide', stop)
+document.addEventListener('freeze', stop)
 document.addEventListener('visibilitychange', () => { if (document.hidden) stop() })
+
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js')
+    .then(() => navigator.serviceWorker.ready)
+    .then(() => { el('#offline').hidden = false })
+    .catch(() => { /* The online game still works when caching is blocked. */ })
+}
 
 new Phaser.Game({
   type: Phaser.CANVAS, width: 800, height: 400, parent: 'scene',
