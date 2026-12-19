@@ -52,4 +52,4 @@ Run `scripts/accept.sh` in CI and locally. The suite checks all four actor asset
 
 **Save format** — Each room uses `eight-second-echo:best:<roomId>` and a version 1 JSON object with a positive integer `takes`. Only a valid lower winning count replaces an existing score. Unknown, extended and corrupt records are left intact. The production cache is separate from local storage.
 
-Planned browser home — `echo.kodade.com`. Serve a static build and cache local assets for offline play. Release packaging, public deployment and DNS are separate decisions.
+[Play on echo.kodade.com](https://echo.kodade.com/). The Cloudflare Pages project `eight-second-echo` uses direct uploads of the verified `dist/` directory. Pushing to main alone does not deploy. Verify the root page, offline installation and game assets after each upload.

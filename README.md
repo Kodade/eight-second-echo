@@ -6,7 +6,7 @@ Solve platform puzzles alongside echoes of your last eight seconds.
 
 **Single-player** · TypeScript · Vite · Phaser · [MIT](LICENSE)
 
-> **M4 · Encore** is playable locally with a keyboard. All four rooms support personal bests and offline play. There is no published build yet.
+> [Play Eight Second Echo](https://echo.kodade.com/) with a keyboard. All four rooms support personal bests and offline play.
 
 Stand on the plate until the clock resets. On the next take, let your echo hold the gate open while you jump onto the ledge and run through.
 
@@ -93,7 +93,7 @@ See the [build plan](docs/PLAN.md) for dependencies, the [issue tracker](https:/
 
 Phaser hosts the room. Record poses and switch interactions at 60 ticks per second. Replay immutable samples at their original ticks. Keep recorded bodies out of live-player collision resolution.
 
-Planned browser home — `echo.kodade.com`. Serve a static build and cache local assets for offline play. Keep saves and records on the player's device. No sign-in, multiplayer, telemetry or game server. Bundle runtime resources locally.
+Cloudflare Pages serves the static build at [echo.kodade.com](https://echo.kodade.com/). The service worker caches local assets for offline play. Records stay on the player's device. No sign-in, multiplayer, telemetry or game server.
 
 ## Contributing and license
 

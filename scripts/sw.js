@@ -23,7 +23,7 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET' || request.headers.has('range')) return
   const url = new URL(request.url)
   if (url.origin !== self.location.origin || url.search) return
-  const path = url.pathname === '/' ? '/index.html' : url.pathname
+  const path = url.pathname === '/index.html' ? '/' : url.pathname
   if (!Object.hasOwn(assets, path)) return
 
   event.respondWith(caches.open(cacheName)

@@ -63,7 +63,9 @@ test('offline install covers every file and serves only known local GETs', async
             const url = new URL(request.url)
             assert.equal(url.origin, origin)
             assert.equal(request.cache, 'reload')
-            const body = files[decodeURIComponent(url.pathname)]
+            assert.equal(request.redirect, 'error')
+            assert.notEqual(url.pathname, '/index.html')
+            const body = files[url.pathname === '/' ? '/index.html' : decodeURIComponent(url.pathname)]
             assert.equal(request.integrity, 'sha256-' + createHash('sha256').update(body).digest('base64'))
             entries.set(url.pathname, body)
           }
