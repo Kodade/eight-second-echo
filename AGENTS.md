@@ -1,6 +1,6 @@
 # Eight Second Echo
 
-Solve platform puzzles alongside echoes of your last eight seconds. M1 is playable locally. Track progress in [Cairn](https://cairn.kodade.com/projects/18/boards/18). Start with [the handoff](docs/HANDOFF.md) and verify the [milestone plan](docs/PLAN.md) against current issues and source.
+Solve platform puzzles alongside echoes of your last eight seconds. One echo and Ensemble are playable locally. Track progress in [Cairn](https://cairn.kodade.com/projects/18/boards/18). Start with [the handoff](docs/HANDOFF.md) and verify the [milestone plan](docs/PLAN.md) against current issues and source.
 
 ## Local workflow
 
@@ -25,7 +25,7 @@ Phaser hosts the room. Record poses and switch interactions at 60 ticks per seco
 
 ## Review
 
-- Check exact tick 479 to 0 rollover, held inputs across reset, replay after a tab change and an echo staying on a pressure plate.
+- Check exact tick 479 to 0 rollover, held inputs across reset, replay after a tab change and simultaneous plate contact. Check undo, full rewind and stable echo slots through retries.
 - Extend `scripts/accept.sh` as behavior lands. Keep checks reproducible on a clean clone.
 - Record actual devices, resolution, performance and playtest observations separately from automated results.
 - Preserve single-player offline operation, local saves and MIT distribution. Keep runtime assets local and record their provenance.

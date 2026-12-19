@@ -1,5 +1,5 @@
 import { layout, type RoomState } from './game/room.ts'
-import { plate } from './game/loop.ts'
+const tints = ['#83f6dd', '#b3a4ff', '#ffc16e']
 
 const { floor, ledge, wall, gate } = layout
 const mint = '#83f6dd'
@@ -52,17 +52,35 @@ export function backdrop(ctx: CanvasRenderingContext2D) {
 }
 
 export function drawRoom(ctx: CanvasRenderingContext2D, room: RoomState,
-  live: CanvasImageSource, replay: CanvasImageSource) {
+  live: CanvasImageSource, replay: CanvasImageSource[]) {
   ctx.clearRect(0, 0, 800, 400)
   const color = room.open ? mint : brass
-  ctx.fillStyle = color
-  ctx.strokeStyle = color
+  const occupied = room.occupied
+  ctx.textAlign = 'center'
+  ctx.font = 'bold 14px system-ui'
   ctx.lineWidth = 3
-  ctx.fillRect(plate.x, floor - (room.open ? 3 : 10), plate.width, room.open ? 4 : 10)
+  room.plates.forEach(({ x, y, width }, i) => {
+    const down = occupied[i]
+    const center = x + width / 2
+    ctx.fillStyle = ctx.strokeStyle = down ? mint : brass
+    ctx.fillRect(x, y - (down ? 3 : 10), width, down ? 4 : 10)
+    ctx.setLineDash(down ? [] : [5, 5])
+    ctx.beginPath()
+    ctx.moveTo(center, y)
+    ctx.lineTo(center, 329)
+    ctx.stroke()
+    if (room.ensemble) {
+      ctx.fillStyle = ink
+      ctx.fillRect(center - 11, y + 5, 22, 17)
+      ctx.fillStyle = down ? mint : cream
+      ctx.fillText(down ? '✓' : String.fromCharCode(65 + i), center, y + 18)
+    }
+  })
+  ctx.strokeStyle = color
+  ctx.fillStyle = color
   ctx.setLineDash(room.open ? [] : [6, 6])
   ctx.beginPath()
-  ctx.moveTo(216, floor)
-  ctx.lineTo(216, 329)
+  ctx.moveTo(216, 329)
   ctx.lineTo(688, 329)
   ctx.lineTo(688, ledge)
   ctx.stroke()
@@ -84,22 +102,25 @@ export function drawRoom(ctx: CanvasRenderingContext2D, room: RoomState,
     for (let x = 665; x < 725; x += 15) ctx.fillRect(x, 116, 4, 110)
   }
 
-  function actor(pose: RoomState['player'], image: CanvasImageSource, echo: boolean) {
+  const echoes = room.echoes
+  function actor(pose: RoomState['player'], image: CanvasImageSource, slot = -1) {
     const { x, y, facing } = pose
     ctx.save()
     ctx.translate(x, y)
     ctx.scale(facing, 1)
     ctx.drawImage(image, -39, -48, 56, 50)
     ctx.restore()
-    if (echo && Math.abs(room.player.x - x) < 62 && Math.abs(room.player.y - y) < 70) return
+    // Keep only the foremost tag when performers overlap.
+    if (slot >= 0 && [...echoes.slice(slot + 1), room.player].some(other =>
+      Math.abs(other.x - x) < 62 && Math.abs(other.y - y) < 70)) return
     ctx.font = 'bold 14px system-ui'
-    const label = echo ? 'Echo 1' : 'You'
+    const label = slot >= 0 ? 'Echo ' + (slot + 1) : 'You'
     ctx.lineWidth = 4
     ctx.strokeStyle = ink
     ctx.strokeText(label, x, Math.max(76, y - 55))
-    ctx.fillStyle = echo ? mint : cream
+    ctx.fillStyle = tints[slot] ?? cream
     ctx.fillText(label, x, Math.max(76, y - 55))
   }
-  if (room.echo) actor(room.echo, replay, true)
-  actor(room.player, live, false)
+  echoes.forEach((pose, i) => actor(pose, replay[i], i))
+  actor(room.player, live)
 }

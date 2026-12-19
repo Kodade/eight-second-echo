@@ -54,3 +54,37 @@ h2 { margin: 0 0 16px }
   canvas { margin: -7.5% 0 }
   #time svg { display: none }
 }
+
+fieldset { display: flex; gap: 6px; border: 0; padding: 0; margin: 0 0 16px }
+legend { position: absolute; clip-path: inset(50%) }
+label {
+  display: flex; align-items: center; gap: 6px; min-height: 44px; cursor: pointer;
+  padding: 0 12px; border-radius: 12px; background: #20193b; border: 2px solid transparent;
+}
+input { margin: 0; accent-color: #83f6dd }
+label:has(:checked),label:focus-within { border-color: #83f6dd }
+#menu { margin-top: 10px; color: #fff1cd; background: #292047 }
+#cast { display: flex; gap: 6px; margin-right: auto }
+#cast span {
+  display: grid; place-items: center; width: 29px; height: 29px; border-radius: 50%;
+  color: #b3a4ff; border: 1px dashed currentColor; font: bold 14px ui-monospace,monospace;
+}
+#cast .recorded {
+  color: #100d24; border: 2px solid var(--tint);
+  background: radial-gradient(circle,var(--tint) 52%,transparent 54%),var(--pattern),var(--tint);
+}
+#cast span:first-child { --tint: #83f6dd; --pattern: repeating-linear-gradient(45deg,#276b79 0 2px,transparent 2px 5px) }
+#cast span:nth-child(2) { --tint: #b3a4ff; --pattern: radial-gradient(#292047 1px,transparent 1.5px) 0 0/5px 5px }
+#cast span:last-child {
+  --tint: #ffc16e; --pattern: repeating-linear-gradient(45deg,#714127 0 1px,transparent 1px 5px),
+    repeating-linear-gradient(-45deg,#714127 0 1px,transparent 1px 5px);
+}
+#cast [hidden] { display: none }
+@media(max-width:639px) {
+  fieldset { justify-content: center }
+  header { gap: 6px; font-size: 14px }
+  #pause { padding: 0 12px }
+  #cast { gap: 3px }
+  #cast span { width: 24px; height: 24px }
+  #panel h2 { font-size: 18px }
+}

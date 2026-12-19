@@ -6,6 +6,6 @@ export function loopTick(tick: number) {
   return tick % duration
 }
 
-export function onPlate(feetX: number) {
-  return feetX >= plate.x && feetX < plate.x + plate.width
+export function onPlate(feetX: number, target = plate) {
+  return feetX >= target.x && feetX < target.x + target.width
 }

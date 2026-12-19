@@ -11,7 +11,7 @@ for asset in icons/favicon.svg icons/icon-32.png icons/icon-180.png icons/contro
   cmp "public/$asset" "dist/$asset"
 done
 # Phaser loads the actors by URL. Inlined SVGs can stall scene startup.
-for actor in performer echo-1; do
+for actor in performer echo-1 echo-2 echo-3; do
   cmp "assets/brand/$actor.svg" dist/assets/"$actor"-*.svg
 done
 cmp node_modules/phaser/LICENSE.md dist/phaser-LICENSE.txt

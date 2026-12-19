@@ -6,7 +6,7 @@ Solve platform puzzles alongside echoes of your last eight seconds.
 
 **Single-player** · TypeScript · Vite · Phaser · [MIT](LICENSE)
 
-> **M1 · One echo** is playable locally with a keyboard. There is no published build yet.
+> **M2 · Ensemble** and **One echo** are playable locally with a keyboard. There is no published build yet.
 
 Stand on the plate until the clock resets. On the next take, let your echo hold the gate open while you jump onto the ledge and run through.
 
@@ -16,13 +16,13 @@ Stand on the plate until the clock resets. On the next take, let your echo hold 
 
 1. Move, jump and interact for eight seconds. The clock returns the room to its starting state.
 2. Watch your recorded self follow its old path. Use that time to do something different.
-3. Each new recording replaces the previous one. Restart the room to clear it.
+3. One echo keeps the latest recording. Ensemble keeps three. If you miss the gate with a full cast, try again with the same echoes.
 
 ## Feel and controls
 
 Clockwork stage sets, a bright solid player and patterned silhouettes for past takes. A visible eight-beat timeline makes the final second obvious without sound.
 
-Move with arrows or A/D, jump with Space and restart with R. Pause or resume with Escape. Switching away pauses the game until you resume.
+Move with arrows or A/D, jump with Space and rewind the whole room with R. In Ensemble, press Z during play to remove the latest echo and start that take again. Earlier echoes keep their numbers and patterns. Pause or resume with Escape. Switching away pauses the game until you resume.
 
 ## Run locally
 
@@ -39,18 +39,29 @@ scripts/accept.sh
 
 Open the [timing study](assets/brand/timing.html) locally in a browser to scrub the second take. It illustrates plate contact and the eight-beat countdown with scripted poses.
 
-## First playable build
+## One echo
 
 1. Choose Play. Hold D for about 1.45 seconds. Release it when the gate opens and wait on the plate.
 2. When Take 2 starts, hold D. Press Space against the step and keep moving right until the completion panel appears.
 3. Try the same jump without recording a plate hold. The gate should block you. Press R to retry.
+
+## Ensemble
+
+Select **Ensemble** and press **Play**. Fill the three numbered slots by standing on a different plate until each take ends.
+
+1. Walk right for about 1.45 seconds to plate A. Stop when the plate lights up.
+2. Walk right for about 2.33 seconds to plate B, just before the step.
+3. Run right, jump at the step and stop on plate C, on the ledge.
+4. Keep running right and jump at the step again. Cross while the mint, lilac and gold echoes hold all three plates.
+
+If an echo misses its mark, press Z to remove it. Repeat to undo earlier takes. Pause and choose **Room select** to switch rooms and start fresh.
 
 See the [playtest notes](docs/PLAN.md#acceptance) and [Cairn board](https://cairn.kodade.com/projects/18/boards/18).
 
 ## Roadmap
 
 - **M1** · One echo ✓
-- **M2** · Ensemble
+- **M2** · Ensemble ✓
 - **M3** · Clockwork rooms
 - **M4** · Encore
 
