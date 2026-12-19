@@ -11,9 +11,10 @@ export async function buildOffline(directory) {
   for (const path of paths) {
     if (path === join(directory, 'sw.js')) continue
     const url = '/' + relative(directory, path).split(sep).map(encodeURIComponent).join('/')
-    assets[url] = 'sha256-' + createHash('sha256').update(await readFile(path)).digest('base64')
+    // Pages redirects /index.html. Precache the canonical URL without following redirects.
+    assets[url === '/index.html' ? '/' : url] = 'sha256-' + createHash('sha256').update(await readFile(path)).digest('base64')
   }
-  if (!assets['/index.html']) throw new Error('Missing production index.html')
+  if (!assets['/']) throw new Error('Missing production index.html')
 
   const worker = await readFile(new URL('./sw.js', import.meta.url), 'utf8')
   const manifest = JSON.stringify(assets, null, 2)
