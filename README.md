@@ -6,26 +6,25 @@ Solve platform puzzles alongside echoes of your last eight seconds.
 
 **Single-player** · TypeScript · Vite · Phaser · [MIT](LICENSE)
 
-> **Development status — M0**
-> The starter scene and automated checks are ready. The features below describe upcoming milestones. There is no published build yet.
+> **M1 · One echo** is playable locally with a keyboard. There is no published build yet.
 
-You can reach the pressure plate in three seconds or the gate in six. Doing both takes too long. Stand on the plate until the bell, then let your echo hold it while you take the other route.
+Stand on the plate until the clock resets. On the next take, let your echo hold the gate open while you jump onto the ledge and run through.
 
 [Design guide](DESIGN.md) · [Room concept](assets/brand/one-echo.png) · [Social card](public/eight-second-echo-social.png)
 
 ## How a session plays
 
-1. Move, jump and interact for eight seconds. A bell returns the room to its starting state.
+1. Move, jump and interact for eight seconds. The clock returns the room to its starting state.
 2. Watch your recorded self follow its old path. Use that time to do something different.
-3. Stack several echoes to coordinate lifts, moving platforms and gates. Clear a bad take or restart the room.
+3. Each new recording replaces the previous one. Restart the room to clear it.
 
 ## Feel and controls
 
 Clockwork stage sets, a bright solid player and patterned silhouettes for past takes. A visible eight-beat timeline makes the final second obvious without sound.
 
-**Proposed controls** — Move with arrows or A/D, jump with Space, undo the last echo with Z and restart with R. Pause with Escape.
+Move with arrows or A/D, jump with Space and restart with R. Pause or resume with Escape. Switching away pauses the game until you resume.
 
-## Run the scaffold
+## Run locally
 
 Use Node.js 24 LTS and npm. Open the local URL printed by Vite. From the repository root run
 
@@ -42,11 +41,15 @@ Open the [timing study](assets/brand/timing.html) locally in a browser to scrub 
 
 ## First playable build
 
-Cross a gate held by a replay of your previous eight-second take. Show the live player, echo and time remaining. Reset cleanly.
+1. Choose Play. Hold D for about 1.45 seconds. Release it when the gate opens and wait on the plate.
+2. When Take 2 starts, hold D. Press Space against the step and keep moving right until the completion panel appears.
+3. Try the same jump without recording a plate hold. The gate should block you. Press R to retry.
+
+See the [playtest notes](docs/PLAN.md#acceptance) and [Cairn board](https://cairn.kodade.com/projects/18/boards/18).
 
 ## Roadmap
 
-- **M1** · One echo
+- **M1** · One echo ✓
 - **M2** · Ensemble
 - **M3** · Clockwork rooms
 - **M4** · Encore

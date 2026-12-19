@@ -1,0 +1,47 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { Session } from '../src/game/session.ts'
+
+test('focus loss freezes the replay and resume ignores hidden time and stale keys', () => {
+  const game = new Session()
+  game.resume(0)
+  game.press('KeyD')
+  game.advance(1450)
+  game.release('KeyD')
+  game.advance(9500)
+  assert.equal(game.room.echo.onPlate, true)
+  game.press('Space')
+  game.press('ArrowRight')
+  game.running = false
+  game.advance(60000)
+  assert.equal(game.room.tick, 90)
+  game.resume(61000)
+  game.advance(61017)
+  assert.equal(game.room.tick, 91)
+  assert.equal(game.room.echo.onPlate, true)
+  assert.equal(game.room.player.x, 60)
+  assert.equal(game.room.player.y, 306)
+})
+
+test('held jump does not retrigger on rollover and restart clears pending input', () => {
+  const game = new Session()
+  game.resume(0)
+  game.advance(7970)
+  game.press('Space')
+  game.advance(7984)
+  assert.equal(game.room.tick, 479)
+  assert.ok(game.room.player.y < 306)
+  game.advance(8000)
+  assert.equal(game.room.tick, 0)
+  game.advance(8020)
+  assert.equal(game.room.player.y, 306)
+  game.release('Space')
+  game.press('Space')
+  game.press('KeyD')
+  game.restart(8020)
+  game.advance(8040)
+  assert.equal(game.room.take, 1)
+  assert.equal(game.room.player.y, 306)
+  assert.equal(game.room.player.x, 60)
+  assert.equal(game.room.echo, null)
+})

@@ -1,14 +1,15 @@
 # Eight Second Echo · orchestrator handoff
 
-Open this repository as its own project in T3 Code. Select Astra 6.3 in a fresh thread and paste the prompt below.
+Open this repository as its own project in T3 Code. Select Astra 6.3 Medium in a fresh thread and paste the prompt below.
 
 ```text
 Orchestrate Eight Second Echo in Kodade/eight-second-echo. Work only in this checkout.
 Read AGENTS.md, README.md, DESIGN.md, docs/PLAN.md and the current GitHub issues.
 Verify the branch and run scripts/accept.sh before editing. Install dependencies with npm ci first.
-Start with the first unfinished milestone. At handoff it is M1, One echo.
+Start with the first unfinished milestone. M1 is playable. Track work at https://cairn.kodade.com/projects/18/boards/18.
+Next is M2, Ensemble. Support three distinct echoes, undo and full rewind. Test simultaneous plates and deterministic playback.
 
-Cross a gate held by a replay of your previous eight-second take. Show the live player, echo and time remaining. Reset cleanly.
+Preserve the M1 route. Cross a gate held by a replay of your previous eight-second take. Show the live player, echo and time remaining. Reset cleanly.
 
 Open assets/brand/timing.html locally for a visual reference. At tick 210 the recorded actor holds the plate, the live actor is on the ledge and 4.50 seconds remain. Keep the illustrative paths out of gameplay. Derive gate state from recorded contact and time from the fixed simulation tick.
 

@@ -8,7 +8,7 @@
 
 ![Take two at 4.50 seconds remaining. A striped echo holds the plate. A bright line connects it to the open gate as the performer stands on the ledge.](assets/brand/one-echo.png)
 
-This is a target illustration for [M1](docs/PLAN.md). The current Phaser scene is a scaffold. Test the puzzle with simple shapes before investing in animation. Keep the geometry, labels and clock independent of the illustration.
+This is a target illustration for [M1](docs/PLAN.md). The playable room uses simple geometry and the two local actor SVGs. Keep the geometry, labels and clock independent of the illustration.
 
 - Use an 800 × 400 logical stage. Keep the entire route in frame. The upper 60 units hold the take, eight beats and time remaining. Keep the lower 60 free for a short status line.
 - In this example, take two has reached tick 210. Echo 1 stands at x 216 on the plate. The live actor has landed on the ledge at x 423. Three and a half beats have elapsed. The right-hand gate is open.
