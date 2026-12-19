@@ -34,6 +34,10 @@ Use the simulation clock for every cue. At 60 Hz, one take runs from tick 0 thro
 
 At tick 420, outline the final beat and turn the bell and digits gold. On wrap, reset the bar, advance the take count and reveal the newly recorded actor together. Pair the bell with a visible change even when muted. Pause on lost focus and resume from the same tick without consuming elapsed wall time. Reduced motion removes scarf trails, parallax, pulses and decorative gear motion. Keep the clock, contact and gate changes immediate.
 
+## Clockwork rooms
+
+Fly Loft and Final Press raise the ledge to y 180. The brass chevrons mark the lift. Its top edge tracks the rider’s feet. In Final Press, the striped column blocks the path until it retracts. Pair STOP and GO with the moving marker below the crossing. The marker and safe interval use the same simulation ticks as collision detection.
+
 ## Identity
 
 [Wordmark](assets/brand/wordmark.svg) · [Performer mark](assets/brand/mark.svg) · [Original painting](assets/brand/curtain-call.png) · [Sharing card](public/eight-second-echo-social.png)

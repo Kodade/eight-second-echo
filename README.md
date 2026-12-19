@@ -6,7 +6,7 @@ Solve platform puzzles alongside echoes of your last eight seconds.
 
 **Single-player** · TypeScript · Vite · Phaser · [MIT](LICENSE)
 
-> **M2 · Ensemble** and **One echo** are playable locally with a keyboard. There is no published build yet.
+> **M3 · Clockwork rooms** has four rooms you can play locally with a keyboard. There is no published build yet.
 
 Stand on the plate until the clock resets. On the next take, let your echo hold the gate open while you jump onto the ledge and run through.
 
@@ -16,13 +16,13 @@ Stand on the plate until the clock resets. On the next take, let your echo hold 
 
 1. Move, jump and interact for eight seconds. The clock returns the room to its starting state.
 2. Watch your recorded self follow its old path. Use that time to do something different.
-3. One echo keeps the latest recording. Ensemble keeps three. If you miss the gate with a full cast, try again with the same echoes.
+3. One echo keeps the latest recording. Ensemble keeps three. Fly Loft and Final Press keep your first full take. If you miss the gate with a full cast, try again with the same echoes.
 
 ## Feel and controls
 
 Clockwork stage sets, a bright solid player and patterned silhouettes for past takes. A visible eight-beat timeline makes the final second obvious without sound.
 
-Move with arrows or A/D, jump with Space and rewind the whole room with R. In Ensemble, press Z during play to remove the latest echo and start that take again. Earlier echoes keep their numbers and patterns. Pause or resume with Escape. Switching away pauses the game until you resume.
+Move with arrows or A/D, jump with Space and rewind the whole room with R. In every room except One echo, press Z during play to remove the latest echo and start that take again. Earlier echoes keep their numbers and patterns. Pause or resume with Escape. Switching away pauses the game until you resume.
 
 ## Run locally
 
@@ -56,13 +56,25 @@ Select **Ensemble** and press **Play**. Fill the three numbered slots by standin
 
 If an echo misses its mark, press Z to remove it. Repeat to undo earlier takes. Pause and choose **Room select** to switch rooms and start fresh.
 
+## Fly Loft
+
+Record the brass plate just as you did in One echo. When the next take starts, hold right. The platform rises under your feet and carries you to the ledge. Keep moving to reach the gate. If you miss the lift, try again on the next take with the same echo.
+
+## Final Press
+
+Record the plate and ride the lift. Stop on the ledge just before the striped press. When **GO** appears at 3.00 seconds remaining, hold right through the gate. The marker below the press shows the safe interval.
+
+If the press catches you, **Retry take** keeps your recorded echo and starts the current take at 8.00 seconds. Press **R** to erase the echo and start the room from scratch.
+
+Choose **Next** after clearing a room to continue in order. Each room starts with an empty cast. All four are also available from the title screen.
+
 See the [playtest notes](docs/PLAN.md#acceptance) and [Cairn board](https://cairn.kodade.com/projects/18/boards/18).
 
 ## Roadmap
 
 - **M1** · One echo ✓
 - **M2** · Ensemble ✓
-- **M3** · Clockwork rooms
+- **M3** · Clockwork rooms ✓
 - **M4** · Encore
 
 See the [build plan](docs/PLAN.md) for dependencies, the [issue tracker](https://github.com/Kodade/eight-second-echo/issues) for active work and the [orchestrator handoff](docs/HANDOFF.md) to start development.

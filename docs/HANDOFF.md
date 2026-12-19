@@ -6,8 +6,9 @@ Open this repository as its own project in T3 Code. Select Astra 6.3 Medium in a
 Orchestrate Eight Second Echo in Kodade/eight-second-echo. Work only in this checkout.
 Read AGENTS.md, README.md, DESIGN.md, docs/PLAN.md and the current GitHub issues.
 Verify the branch and run scripts/accept.sh before editing. Install dependencies with npm ci first.
-Start with the first unfinished milestone. M1 and M2 are playable. Track work at https://cairn.kodade.com/projects/18/boards/18.
-Next is M3, Clockwork rooms. Build a short sequence with lifts and timed hazards. Verify every room after restart.
+Start with the first unfinished milestone. M1 through M3 are playable. Track work at https://cairn.kodade.com/projects/18/boards/18.
+Next is M4, Encore. Save best loop counts locally and verify muted timing cues, reduced motion, browser suspension and offline replay.
+Verify the four-room sequence after restarting each room. Retry a press hit without losing the recorded echo.
 Preserve Ensemble’s three recordings, simultaneous plates, undo and full rewind. Check the four-take route in README.md.
 
 Preserve the M1 route. Cross a gate held by a replay of your previous eight-second take. Show the live player, echo and time remaining. Reset cleanly.

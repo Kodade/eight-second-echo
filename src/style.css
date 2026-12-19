@@ -6,7 +6,7 @@ body {
 main { width: min(1200px, 100% - 32px) }
 #intro {
   background: linear-gradient(90deg,#100d24 0%,transparent 65%), url('../assets/brand/curtain-call.png') 68% center/cover;
-  padding: 9% 5%; border-radius: 24px;
+  padding: clamp(24px, 6vh, 72px) 5%; border-radius: 24px;
 }
 h1 { margin: 0; width: 43% }
 img,canvas { display: block; width: 100%; height: auto }
@@ -18,7 +18,7 @@ button {
 button:hover { filter: brightness(1.15) }
 button:focus-visible { outline: 3px solid #83f6dd; outline-offset: 4px }
 #help,#pause { background: #292047; color: #fff1cd }
-dialog { background: #292047; color: inherit; border: none; border-radius: 18px; padding: 30px }
+dialog { max-height: 85svh; overflow-y: auto; background: #292047; color: inherit; border: none; border-radius: 18px; padding: 30px }
 dialog::backdrop { background: #100d24cc }
 header,footer,#hud,#time { display: flex; align-items: center; gap: 12px }
 header,footer { padding: 14px 0; justify-content: space-between; flex-wrap: wrap }
@@ -46,7 +46,7 @@ footer { justify-content: center; column-gap: 4vw; color: #d4cbff; font-size: 14
 #panel:not([hidden]) { display: grid; place-content: center }
 h2 { margin: 0 0 16px }
 @media(max-width:639px) {
-  #intro { background: linear-gradient(transparent 18%,#100d24 54%),url('../assets/brand/curtain-call.png') 68% top/auto 55% no-repeat; padding: 65vw 0 16px; text-align: center }
+  #intro { background: linear-gradient(transparent 18%,#100d24 54%),url('../assets/brand/curtain-call.png') 68% top/auto 48% no-repeat; padding: min(60vw, 275px) 0 16px; text-align: center }
   h1 { width: 80%; margin: auto }
   p { margin: 1em auto }
   #hud,#status { position: static; min-height: 54px; gap: 8px }
@@ -55,7 +55,7 @@ h2 { margin: 0 0 16px }
   #time svg { display: none }
 }
 
-fieldset { display: flex; gap: 6px; border: 0; padding: 0; margin: 0 0 16px }
+fieldset { display: grid; grid-template-columns: repeat(2, 1fr); max-width: 20rem; gap: 6px; border: 0; padding: 0; margin: 0 0 16px }
 legend { position: absolute; clip-path: inset(50%) }
 label {
   display: flex; align-items: center; gap: 6px; min-height: 44px; cursor: pointer;
@@ -63,7 +63,8 @@ label {
 }
 input { margin: 0; accent-color: #83f6dd }
 label:has(:checked),label:focus-within { border-color: #83f6dd }
-#menu { margin-top: 10px; color: #fff1cd; background: #292047 }
+#panel div { margin-top: 10px }
+#panel div button { color: #fff1cd; background: #292047 }
 #cast { display: flex; gap: 6px; margin-right: auto }
 #cast span {
   display: grid; place-items: center; width: 29px; height: 29px; border-radius: 50%;
@@ -81,10 +82,11 @@ label:has(:checked),label:focus-within { border-color: #83f6dd }
 }
 #cast [hidden] { display: none }
 @media(max-width:639px) {
-  fieldset { justify-content: center }
+  fieldset { margin-inline: auto; font-size: 14px }
+  label, #panel button { padding-inline: 8px }
   header { gap: 6px; font-size: 14px }
   #pause { padding: 0 12px }
   #cast { gap: 3px }
   #cast span { width: 24px; height: 24px }
-  #panel h2 { font-size: 18px }
+  #panel h2 { font-size: 18px; margin: 0 0 8px }
 }

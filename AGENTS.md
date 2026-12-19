@@ -1,6 +1,6 @@
 # Eight Second Echo
 
-Solve platform puzzles alongside echoes of your last eight seconds. One echo and Ensemble are playable locally. Track progress in [Cairn](https://cairn.kodade.com/projects/18/boards/18). Start with [the handoff](docs/HANDOFF.md) and verify the [milestone plan](docs/PLAN.md) against current issues and source.
+Solve platform puzzles alongside echoes of your last eight seconds. Four rooms are playable locally through M3. Track progress in [Cairn](https://cairn.kodade.com/projects/18/boards/18). Start with [the handoff](docs/HANDOFF.md) and verify the [milestone plan](docs/PLAN.md) against current issues and source.
 
 ## Local workflow
 
@@ -19,13 +19,13 @@ scripts/accept.sh
 
 Use the [design guide](DESIGN.md) and [timing study](assets/brand/timing.html) for visual reference. Drive replay and gate state from the simulation.
 
-`index.html` hosts the page. `src/main.ts` handles input and the HUD. `src/stage.ts` draws the room. Keep rules in `src/game/` with no DOM dependency. Use `tests/` for repeatable input traces.
+`index.html` hosts the page. `src/game/sequence.ts` defines room order and titles. `src/main.ts` handles input and the HUD. `src/stage.ts` draws the room. Keep rules in `src/game/` with no DOM dependency. Use `tests/` for repeatable input traces.
 
 Phaser hosts the room. Record poses and switch interactions at 60 ticks per second. Replay immutable samples at their original ticks. Keep recorded bodies out of live-player collision resolution.
 
 ## Review
 
-- Check exact tick 479 to 0 rollover, held inputs across reset, replay after a tab change and simultaneous plate contact. Check undo, full rewind and stable echo slots through retries.
+- Check exact tick 479 to 0 rollover, held inputs across reset, replay after a tab change and simultaneous plate contact. Check undo, full rewind and stable echo slots through retries. Solve every room after rewinding. Check lift boarding, press boundaries and retry after a hit.
 - Extend `scripts/accept.sh` as behavior lands. Keep checks reproducible on a clean clone.
 - Record actual devices, resolution, performance and playtest observations separately from automated results.
 - Preserve single-player offline operation, local saves and MIT distribution. Keep runtime assets local and record their provenance.
