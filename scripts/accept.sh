@@ -3,6 +3,9 @@ set -eu
 cd "$(dirname "$0")/.."
 
 npm run lint
+# Keep the four-room restart and hazard traces in every acceptance run.
+test -s tests/sequence.test.mjs
+test -s tests/clockwork.test.mjs
 npm test
 npm run build
 test -s dist/index.html

@@ -1,5 +1,7 @@
 import Phaser from 'phaser'
 import { duration, ticksPerSecond } from './game/loop.ts'
+import { nextRoom, rooms, sequence } from './game/sequence.ts'
+import { layout, type RoomId } from './game/room.ts'
 import { Session } from './game/session.ts'
 import { backdrop, drawRoom } from './stage.ts'
 import performer from '../assets/brand/performer.svg?no-inline'
@@ -9,7 +11,6 @@ import third from '../assets/brand/echo-3.svg?no-inline'
 import './style.css'
 
 const actors = [echo, second, third]
-const ensemble = document.querySelector<HTMLInputElement>('#ensemble')!
 const slots = Array.from(document.querySelectorAll<HTMLElement>('#cast span'))
 
 const el = (selector: string) => document.querySelector<HTMLElement>(selector)!
@@ -21,6 +22,44 @@ const session = new Session()
 const { room } = session
 const beats = Array.from({ length: duration / ticksPerSecond }, () =>
   el('#beats').appendChild(document.createElement('i')))
+
+let selected: RoomId = 'solo'
+const choices = sequence.map(id => {
+  const label = document.createElement('label')
+  const input = document.createElement('input')
+  input.type = 'radio'
+  input.id = id
+  input.name = 'room'
+  input.checked = id === selected
+  input.onchange = () => selectRoom(id)
+  label.append(input, rooms[id].name)
+  el('fieldset').append(label)
+  return input
+})
+
+function selectRoom(id: RoomId) {
+  selected = id
+  choices[sequence.indexOf(id)].checked = true
+  el('#intro p').textContent = rooms[id].hint
+}
+
+function clockworkHint() {
+  const { lift, hazard, player, tick, echo } = room
+  if (!echo) {
+    if (player.x >= layout.wall) return 'R to rewind · Record the plate first'
+    return player.onPlate ? 'Stay on the plate until the clock resets' : 'Record an echo on the brass plate'
+  }
+  if (!echo.onPlate && player.x >= layout.gate) return 'Gate closed · Z to record the plate again'
+  if (player.x < layout.wall && lift) {
+    if (player.y > lift.y && lift.y === room.ledge) return 'Lift missed · Ride it on the next take'
+    return player.x < lift.x ? 'Run right to board the lift' : 'Ride the lift · Keep moving right'
+  }
+  if (hazard && player.x < hazard.x + hazard.width) {
+    if (tick >= hazard.closesAt) return 'Press closed · Try again next take'
+    return hazard.active ? 'Stop before the press · Wait for it to rise' : 'Press raised · Run right!'
+  }
+  return room.open ? 'Gate open · Run right!' : 'Gate closed · Wait for your echo'
+}
 
 function ensembleHint() {
   const count = room.occupied.filter(Boolean).length
@@ -53,6 +92,8 @@ function hud() {
     slot.setAttribute('aria-label', 'Echo ' + (i + 1) + (active ? ' recorded' : ' empty'))
   })
   const message = room.won ? 'Gate crossed!' :
+    room.failed ? 'Caught by the press' :
+    room.lift ? clockworkHint() :
     room.ensemble ? ensembleHint() :
     echo?.onPlate ? 'Echo 1 holds the plate · Gate open' :
     player.onPlate ? 'Gate open · Stay here until the clock resets' :
@@ -68,8 +109,6 @@ class Room extends Phaser.Scene {
 
   create() {
     const sky = this.textures.createCanvas('sky', 800, 400)!
-    backdrop(sky.context)
-    sky.refresh()
     this.add.image(400, 200, 'sky')
     const front = this.textures.createCanvas('front', 800, 400)!
     this.add.image(400, 200, 'front')
@@ -81,16 +120,21 @@ class Room extends Phaser.Scene {
       hud()
     }
     play.disabled = false
-    play.onclick = () => {
+    function start(id: RoomId) {
+      selectRoom(id)
+      session.restart(performance.now(), id)
+      backdrop(sky.context, room)
+      sky.refresh()
       el('#intro').hidden = true
       el('#game').hidden = false
-      el('#undo').hidden = !ensemble.checked
-      const name = ensemble.checked ? 'Ensemble' : 'One echo'
-      el('#title').textContent = name
-      stage.setAttribute('aria-label', name)
-      slots.forEach((slot, i) => { slot.hidden = i > 0 && !ensemble.checked })
-      restart(ensemble.checked)
+      el('#undo').hidden = id === 'solo'
+      el('#title').textContent = rooms[id].name
+      stage.setAttribute('aria-label', rooms[id].name)
+      slots.forEach((slot, i) => { slot.hidden = i > 0 && !room.ensemble })
+      render()
+      focusStage()
     }
+    play.onclick = () => start(selected)
     el('#menu').onclick = () => {
       el('#game').hidden = true
       el('#intro').hidden = false
@@ -99,14 +143,16 @@ class Room extends Phaser.Scene {
     this.events.on('update', () => {
       if (!session.advance(performance.now())) return
       render()
-      if (room.won) stop()
+      if (room.won || room.failed) stop()
     })
-    function restart(mode = room.ensemble) {
-      session.restart(performance.now(), mode)
+    el('#replay').onclick = () => start(room.id)
+    el('#resume').onclick = () => {
+      if (room.won) return start(nextRoom(room.id) ?? room.id)
+      if (!room.failed) return resume()
+      session.retry(performance.now())
       render()
       focusStage()
     }
-    el('#resume').onclick = () => room.won ? restart() : resume()
     window.addEventListener('keydown', event => {
       if (el('#game').hidden || event.metaKey || event.ctrlKey || event.altKey) return
       if (event.code === 'Space' && event.target instanceof HTMLButtonElement) return
@@ -116,8 +162,8 @@ class Room extends Phaser.Scene {
         if (session.undo(performance.now())) render()
         return
       }
-      if (event.code === 'KeyR') return restart()
-      if (event.code === 'Escape' && !room.won) return session.running ? stop() : resume()
+      if (event.code === 'KeyR') return start(room.id)
+      if (event.code === 'Escape' && !room.won && !room.failed) return session.running ? stop() : resume()
       session.press(event.code)
     })
   }
@@ -139,16 +185,15 @@ function stop() {
   session.running = false
   pause.disabled = true
   panel.hidden = false
-  el('#panel h2').textContent = room.won ? el('#title').textContent + ' · Cleared in ' + room.take + ' takes' : 'Paused'
-  el('#resume').textContent = room.won ? 'Play again' : 'Resume'
+  const next = nextRoom(room.id)
+  el('#panel h2').textContent = room.won ? rooms[room.id].name + ' · Cleared in ' + room.take + ' takes' :
+    room.failed ? 'Caught by the press' : 'Paused'
+  el('#replay').hidden = !room.won || !next
+  el('#resume').textContent = room.won ? (next ? 'Next · ' + rooms[next].name : 'Play again') :
+    room.failed ? 'Retry take' : 'Resume'
   el('#resume').focus()
 }
 
-ensemble.closest('fieldset')!.onchange = () => {
-  el('#intro p').textContent = ensemble.checked
-    ? 'Record three echoes. Hold all three plates together.'
-    : 'Record eight seconds. Let your echo hold the plate.'
-}
 el('#help').onclick = () => document.querySelector('dialog')!.showModal()
 pause.onclick = stop
 window.addEventListener('keyup', event => session.release(event.code))

@@ -5,7 +5,7 @@ import { Session } from '../src/game/session.ts'
 
 function ensemble() {
   const room = new RoomState()
-  room.reset(true)
+  room.reset('ensemble')
   return room
 }
 
@@ -124,7 +124,7 @@ test('undo after retries replaces only the newest slot and clears the live take'
 
 test('session undo clears held keys, pending jump and fractional time, restart retains mode', () => {
   const game = new Session()
-  game.restart(0, true)
+  game.restart(0, 'ensemble')
   game.advance(16015)
   game.press('KeyD')
   game.press('Space')
@@ -137,6 +137,6 @@ test('session undo clears held keys, pending jump and fractional time, restart r
   game.restart(21000)
   assert.deepEqual(game.room, ensemble())
   assert.equal(game.undo(21000), false)
-  game.restart(22000, false)
+  game.restart(22000, 'solo')
   assert.deepEqual(game.room, new RoomState())
 })

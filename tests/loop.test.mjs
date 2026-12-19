@@ -9,7 +9,7 @@ test('an echo repeats on the eight second boundary', () => {
 
 test('the plate uses a half-open footprint', () => {
   const room = new RoomState()
-  room.reset(true)
+  room.reset('ensemble')
   for (const target of room.plates) {
     const { x, width } = target
     const edges = [x - 1, x, x + width - 1, x + width]

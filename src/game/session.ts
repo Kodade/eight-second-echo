@@ -1,5 +1,5 @@
 import { ticksPerSecond } from './loop.ts'
-import { RoomState } from './room.ts'
+import { RoomState, type RoomId } from './room.ts'
 
 export class Session {
   readonly room = new RoomState()
@@ -16,10 +16,17 @@ export class Session {
     this.running = true
   }
 
-  restart(now: number, ensemble = this.room.ensemble) {
-    this.room.reset(ensemble)
+  restart(now: number, id: RoomId = this.room.id) {
+    this.room.reset(id)
     this.elapsed = 0
     this.resume(now)
+  }
+
+  retry(now: number): boolean {
+    if (!this.room.retry()) return false
+    this.elapsed = 0
+    this.resume(now)
+    return true
   }
 
   undo(now: number): boolean {
@@ -41,13 +48,13 @@ export class Session {
 
   // Accumulate in thousandths of a tick so frame intervals need no rounding.
   advance(now: number) {
-    if (!this.running || this.room.won) return false
+    if (!this.running || this.room.won || this.room.failed) return false
     this.elapsed += (now - this.previous) * ticksPerSecond
     this.previous = now
     if (this.elapsed < 1000) return false
     const left = this.keys.has('KeyA') || this.keys.has('ArrowLeft')
     const right = this.keys.has('KeyD') || this.keys.has('ArrowRight')
-    while (this.elapsed >= 1000 && !this.room.won) {
+    while (this.elapsed >= 1000 && !this.room.won && !this.room.failed) {
       this.room.step(left === right ? 0 : left ? -1 : 1, this.jump)
       this.jump = false
       this.elapsed -= 1000
