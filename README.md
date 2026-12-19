@@ -1,3 +1,5 @@
+![Eight Second Echo. A clockwork performer and its echo leap across a moonlit stage.](assets/brand/repo-header.png)
+
 # Eight Second Echo
 
 Solve platform puzzles alongside echoes of your last eight seconds.
@@ -8,6 +10,8 @@ Solve platform puzzles alongside echoes of your last eight seconds.
 > The starter scene and automated checks are ready. The features below describe upcoming milestones. There is no published build yet.
 
 You can reach the pressure plate in three seconds or the gate in six. Doing both takes too long. Stand on the plate until the bell, then let your echo hold it while you take the other route.
+
+[Design guide](DESIGN.md) · [Room concept](assets/brand/one-echo.png) · [Social card](public/eight-second-echo-social.png)
 
 ## How a session plays
 
@@ -33,6 +37,8 @@ scripts/accept.sh
 ```
 
 `npm test` runs Node tests, `npm run lint` checks types and `npm run build` writes static files to `dist/`. Use `npm run preview` to inspect that build.
+
+Open the [timing study](assets/brand/timing.html) locally in a browser to scrub the second take. It illustrates plate contact and the eight-beat countdown with scripted poses.
 
 ## First playable build
 

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="take" viewBox="0 0 24 24"><path d="M16 6A9 9 0 1 1 8 6M12 6V2M8 2H16M9 12V16M15 12V16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /></symbol>
+  <symbol id="echo" viewBox="0 0 24 24"><path d="M9 4A8 8 0 1 0 9 20M15 4A8 8 0 1 0 15 20A8 8 0 1 0 15 4M11 16L19 8M15 18L21 12M9 12L15 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /></symbol>
+  <symbol id="bell" viewBox="0 0 24 24"><path d="M3 18H21L19 15V10A7 7 0 0 0 5 10V15ZM10 21H14M12 3V1" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /></symbol>
+  <symbol id="plate" viewBox="0 0 24 24"><path d="M2 19H22M4 16L6 12H18L20 16ZM12 2V9M8 5L12 9L16 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /></symbol>
+  <symbol id="gate" viewBox="0 0 24 24"><path d="M3 22V11A9 9 0 0 1 21 11V22M7 13H17M13 9L17 13L13 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /></symbol>
+  <symbol id="undo" viewBox="0 0 24 24"><path d="M3 10H15A5 5 0 0 1 15 20H10M9 4L3 10L9 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /></symbol>
+  <symbol id="rewind" viewBox="0 0 24 24"><path d="M12 4L2 12L12 20ZM22 4L12 12L22 20Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /></symbol>
+</svg>

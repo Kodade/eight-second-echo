@@ -17,6 +17,8 @@ scripts/accept.sh
 
 ## Architecture
 
+Use the [design guide](DESIGN.md) and [timing study](assets/brand/timing.html) for visual reference. Drive replay and gate state from the simulation.
+
 `index.html` hosts the page. `src/main.ts` owns rendering. Keep rules in `src/game/` with no DOM dependency. Use `tests/` for repeatable input traces.
 
 Phaser hosts the room. Record poses and switch interactions at 60 ticks per second. Replay immutable samples at their original ticks. Keep recorded bodies out of live-player collision resolution.
