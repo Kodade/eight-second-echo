@@ -6,7 +6,7 @@ Solve platform puzzles alongside echoes of your last eight seconds.
 
 **Single-player** · TypeScript · Vite · Phaser · [MIT](LICENSE)
 
-> **M3 · Clockwork rooms** has four rooms you can play locally with a keyboard. There is no published build yet.
+> **M4 · Encore** is playable locally with a keyboard. All four rooms support personal bests and offline play. There is no published build yet.
 
 Stand on the plate until the clock resets. On the next take, let your echo hold the gate open while you jump onto the ledge and run through.
 
@@ -38,6 +38,16 @@ scripts/accept.sh
 `npm test` runs Node tests, `npm run lint` checks types and `npm run build` writes static files to `dist/`. Use `npm run preview` to inspect that build.
 
 Open the [timing study](assets/brand/timing.html) locally in a browser to scrub the second take. It illustrates plate contact and the eight-beat countdown with scripted poses.
+
+## Personal bests and offline play
+
+Clearing a room saves the lowest winning take count in this browser for this site. The room selector shows your best beside each completed room. Rewinding clears the cast and keeps your records. A reload starts a new game. If storage is blocked or the record format is unfamiliar, play continues without replacing that record.
+
+Run `npm run build` followed by `npm run preview`. Open the printed localhost address and wait for **Ready offline**. You can then stop the server and reopen the same address in the same browser. Use the site root or `/index.html` without a query string. Browser storage eviction or clearing site data can remove cached files and scores.
+
+Offline caching requires a production build on localhost or HTTPS with service workers enabled. Close all game tabs to let a downloaded update take over. The development server skips registration.
+
+The clock, gate and press give visual cues without sound. Reduced motion keeps the diamond centered on each beat. After a long interruption, choose **Resume** to continue from the same tick.
 
 ## One echo
 
@@ -75,9 +85,9 @@ See the [playtest notes](docs/PLAN.md#acceptance) and [Cairn board](https://cair
 - **M1** · One echo ✓
 - **M2** · Ensemble ✓
 - **M3** · Clockwork rooms ✓
-- **M4** · Encore
+- **M4** · Encore ✓
 
-See the [build plan](docs/PLAN.md) for dependencies, the [issue tracker](https://github.com/Kodade/eight-second-echo/issues) for active work and the [orchestrator handoff](docs/HANDOFF.md) to start development.
+See the [build plan](docs/PLAN.md) for dependencies, the [issue tracker](https://github.com/Kodade/eight-second-echo/issues) for active work and the [orchestrator handoff](docs/HANDOFF.md) for verification steps.
 
 ## Technical direction
 

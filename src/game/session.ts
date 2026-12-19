@@ -46,6 +46,12 @@ export class Session {
     this.keys.delete(code)
   }
 
+  // A suspended browser may skip blur and visibility events. Never play out
+  // a long gap with stale keys when the animation loop returns.
+  frameInterrupted(now: number) {
+    return this.running && now - this.previous >= 1000
+  }
+
   // Accumulate in thousandths of a tick so frame intervals need no rounding.
   advance(now: number) {
     if (!this.running || this.room.won || this.room.failed) return false

@@ -6,8 +6,9 @@ Open this repository as its own project in T3 Code. Select Astra 6.3 Medium in a
 Orchestrate Eight Second Echo in Kodade/eight-second-echo. Work only in this checkout.
 Read AGENTS.md, README.md, DESIGN.md, docs/PLAN.md and the current GitHub issues.
 Verify the branch and run scripts/accept.sh before editing. Install dependencies with npm ci first.
-Start with the first unfinished milestone. M1 through M3 are playable. Track work at https://cairn.kodade.com/projects/18/boards/18.
-Next is M4, Encore. Save best loop counts locally and verify muted timing cues, reduced motion, browser suspension and offline replay.
+M0 through M4 are complete. Track work at https://cairn.kodade.com/projects/18/boards/18.
+No further milestone is defined. Use the owner's next brief for scope.
+Verify local bests survive reload and older records remain intact. Stop the production preview after Ready offline, reload the same address and play. Check silent timing cues, reduced motion and suspension.
 Verify the four-room sequence after restarting each room. Retry a press hit without losing the recorded echo.
 Preserve Ensemble’s three recordings, simultaneous plates, undo and full rewind. Check the four-take route in README.md.
 

@@ -29,6 +29,7 @@
         </fieldset>
         <button id="play" disabled>Play</button>
         <button id="help">How to play</button>
+        <small id="offline" hidden>Ready offline</small>
       </section>
       <dialog>
         <h2>One echo</h2>
@@ -53,7 +54,7 @@
           <button id="pause">Pause</button></header>
         <div id="stage" tabindex="-1" aria-label="One echo" aria-describedby="keys">
           <div id="hud">
-            <b id="take"></b>
+            <b id="take" role="status"></b>
             <div id="beats" aria-hidden="true"></div>
             <span id="time"><svg width="24" height="24"><use href="/icons/instruments.svg#bell"/></svg><b></b></span>
           </div>
@@ -61,6 +62,7 @@
           <div id="status" role="status"></div>
           <div id="panel" hidden>
             <h2></h2>
+            <small id="best" hidden></small>
             <button id="resume"></button>
             <div>
               <button id="replay">Play again</button>

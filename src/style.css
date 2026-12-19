@@ -90,3 +90,15 @@ label:has(:checked),label:focus-within { border-color: #83f6dd }
   #cast span { width: 24px; height: 24px }
   #panel h2 { font-size: 18px; margin: 0 0 8px }
 }
+
+label small, #best, #offline { color: #83f6dd; font-size: 14px; font-weight: 600 }
+label small:not(:empty) { display: block }
+#best:not([hidden]) { display: block; margin: -8px 0 12px }
+#offline:not([hidden]) { display: block; margin-top: 12px; width: fit-content; background: #100d24cc; padding: 2px 8px; border-radius: 6px }
+@media(max-width:639px) {
+  #offline:not([hidden]) { margin-inline: auto }
+  #best:not([hidden]) { margin: 0 0 6px }
+}
+@media(prefers-reduced-motion: reduce) {
+  .active::after { left: 50% }
+}
