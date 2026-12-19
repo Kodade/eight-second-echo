@@ -1,6 +1,6 @@
 # Credits
 
-The starter scene uses original geometry and system or built-in fonts. No external art, music or sound packs are included.
+The playable room uses original geometry and system or built-in fonts. No external art, music or sound packs are included.
 
 The [control symbols](public/icons/controls.svg) come from [Orbital Salvage](https://github.com/Kodade/orbital-salvage/blob/1636334/public/icons/controls.svg), © 2026 ContractorKeith, under the [MIT license](LICENSE). They are unchanged.
 

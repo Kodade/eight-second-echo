@@ -21,13 +21,33 @@
   </head>
   <body>
     <main>
-      <small>Ködade Arcade / M0</small>
-      <h1>Eight Second Echo</h1>
-      <p>Solve platform puzzles alongside echoes of your last eight seconds.</p>
-      <figure>
-        <div id="scene" role="img" aria-label="Room 01 · Pressure plate"></div>
-        <figcaption>Room 01 · Pressure plate · Static preview</figcaption>
-      </figure>
+      <section id="intro">
+        <h1><img src="/assets/brand/wordmark.svg" alt="Eight Second Echo"></h1>
+        <p>Record eight seconds. Let your echo hold the plate.</p>
+        <button id="play" disabled>Play</button>
+        <button id="help">How to play</button>
+      </section>
+      <dialog>
+        <h2>One echo</h2>
+        <p>Walk right onto the brass plate. Stop there until the clock resets.</p>
+        <p>On your next take, run right. Jump at the step and cross the gate while your striped echo holds it open.</p>
+        <p>Each take replaces the last recording. Press R to start over.</p>
+        <form method="dialog"><button>Got it</button></form>
+      </dialog>
+      <section id="game" hidden>
+        <header>Room 01 · One echo <button id="pause">Pause</button></header>
+        <div id="stage" tabindex="-1" aria-label="One echo" aria-describedby="keys">
+          <div id="hud">
+            <b id="take"></b>
+            <div id="beats" aria-hidden="true"></div>
+            <span id="time"><svg width="24" height="24"><use href="/icons/instruments.svg#bell"/></svg><b></b></span>
+          </div>
+          <div id="scene"></div>
+          <div id="status" role="status"></div>
+          <div id="panel" hidden><h2></h2><button id="resume"></button></div>
+        </div>
+        <footer id="keys"><span>← → / A D &nbsp; Move</span><span>Space &nbsp; Jump</span><span>R &nbsp; Restart</span><span>Esc &nbsp; Pause</span></footer>
+      </section>
     </main>
     <script type="module" src="/src/main.ts"></script>
   </body>
